@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --olive-900: #1a1f0e;
+    --olive-800: #252c12;
+    --olive-700: #313d18;
+    --olive-600: #3d4e1e;
+    --olive-500: #4a5f24;
+    --olive-400: #6b8a34;
+    --olive-300: #8fb04a;
+    --gold-500:  #c9a227;
+    --gold-400:  #e0b840;
+  }
+
+  body {
+    @apply bg-olive-900 text-gray-100 font-body antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(74,95,36,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,162,39,0.08) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold-500 hover:bg-gold-400 text-olive-900 font-semibold px-5 py-2.5 rounded
+           transition-all duration-200 font-body tracking-wide;
+  }
+
+  .card {
+    @apply bg-olive-800/80 border border-olive-600/50 rounded-lg backdrop-blur-sm;
+  }
+
+  .xp-bar-track {
+    @apply w-full h-2 bg-olive-700 rounded-full overflow-hidden;
+  }
+
+  .xp-bar-fill {
+    @apply h-full bg-gradient-to-r from-gold-500 to-gold-300 rounded-full transition-all duration-700;
+  }
+
+  .rank-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono
+           border border-gold-500/40 bg-gold-500/10 text-gold-400;
+  }
+
+  .mono { @apply font-mono text-sm tracking-wider; }
+}
+
+/* Scanline overlay for military aesthetic */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--olive-900); }
+::-webkit-scrollbar-thumb { background: var(--olive-500); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--olive-400); }
